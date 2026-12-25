@@ -1,0 +1,21 @@
+name: buka-paket
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  buka:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(ls *.zip | wc -l)" = 22
+          mkdir -p foto
+          for z in *.zip; do unzip -q -o "$z" -d foto; done
+          test "$(ls foto | wc -l)" = 1649
+          git rm -q --cached *.zip
+          rm *.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Buka paket foto"
+          git push
